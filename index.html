@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blokus Web Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Blokus</h1>
+            <div id="game-controls">
+                <button id="new-game">New Game</button>
+                <button id="rotate-piece">Rotate</button>
+                <button id="flip-piece">Flip</button>
+                <button id="undo-move">Undo</button>
+            </div>
+        </header>
+        
+        <main>
+            <div id="game-container">
+                <div id="game-board"></div>
+                
+                <div id="game-sidebar">
+                    <div id="current-player">
+                        <h3>Current Player</h3>
+                        <div id="player-indicator" class="player-1">Player 1</div>
+                    </div>
+                    
+                    <div id="scoreboard">
+                        <h3>Scores</h3>
+                        <div class="score-item">
+                            <span class="player-color player-1-color"></span>
+                            <span>Player 1: <span id="score-1">0</span></span>
+                        </div>
+                        <div class="score-item">
+                            <span class="player-color player-2-color"></span>
+                            <span>Player 2: <span id="score-2">0</span></span>
+                        </div>
+                        <div class="score-item">
+                            <span class="player-color player-3-color"></span>
+                            <span>Player 3: <span id="score-3">0</span></span>
+                        </div>
+                        <div class="score-item">
+                            <span class="player-color player-4-color"></span>
+                            <span>Player 4: <span id="score-4">0</span></span>
+                        </div>
+                    </div>
+                    
+                    <div id="piece-inventory">
+                        <h3>Your Pieces</h3>
+                        <div id="pieces-container"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <div id="game-mode-selection" class="modal">
+            <div class="modal-content">
+                <h2>Select Game Mode</h2>
+                <button id="single-player">Single Player (vs AI)</button>
+                <button id="local-multiplayer">Local Multiplayer</button>
+                <button id="online-multiplayer" disabled>Online Multiplayer (Coming Soon)</button>
+            </div>
+        </div>
+        
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Game Over!</h2>
+                <div id="final-scores"></div>
+                <button id="play-again">Play Again</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="pieces.js"></script>
+    <script src="game.js"></script>
+    <script src="ai.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
